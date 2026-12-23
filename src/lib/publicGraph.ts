@@ -1,6 +1,6 @@
 import manifest from '../../public-graph.manifest.json';
 
-type Boundary = 'public' | 'local_first' | 'landing_only';
+type Availability = 'public' | 'local_first' | 'landing_only';
 type SiteId =
   | 'homepage'
   | 'scportal'
@@ -8,14 +8,17 @@ type SiteId =
   | 'mrna_intersection'
   | 'iaode_pages'
   | 'iaode_workspace'
-  | 'mccvae';
+  | 'mccvae'
+  | 'scccvgben'
+  | 'scccvgben_atlas'
+  | 'gahib_site';
 
 type PublicGraphSite = {
   id: SiteId;
   name: string;
   canonical_url: string;
   role: string;
-  boundary: Boundary;
+  availability: Availability;
 };
 
 type PublicGraphManifest = {
@@ -43,8 +46,8 @@ const ensure = <T,>(value: T | undefined, message: string): T => {
 const resolvePublicSite = (id: SiteId): ExternalGraphLink => {
   const site = ensure(siteById.get(id), `Missing public graph site: ${id}.`);
 
-  if (site.boundary !== 'public') {
-    throw new Error(`Public graph site ${id} is not a public-boundary destination.`);
+  if (site.availability !== 'public') {
+    throw new Error(`Public graph site ${id} is not public.`);
   }
 
   return {
@@ -59,8 +62,12 @@ export const homepageLink = resolvePublicSite('homepage');
 export const scportalLink = resolvePublicSite('scportal');
 export const lioraBenchmarksLink = resolvePublicSite('liora_benchmarks');
 export const relatedPublicToolLinks = [
-  resolvePublicSite('mrna_intersection'),
   resolvePublicSite('iaode_pages'),
+  resolvePublicSite('mccvae'),
+  resolvePublicSite('scccvgben'),
+  resolvePublicSite('scccvgben_atlas'),
+  resolvePublicSite('gahib_site'),
+  resolvePublicSite('mrna_intersection'),
 ];
 
 export const externalShellLinks = [scportalLink, homepageLink];

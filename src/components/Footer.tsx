@@ -83,7 +83,7 @@ export function Footer() {
               className="text-sm font-semibold mb-4 transition-colors"
               style={{ color: 'rgb(var(--text-primary))' }}
             >
-              Related Tools
+              Related Sites
             </h4>
             <ul className={`space-y-2 text-sm ${styles.footerLinks}`}>
               {relatedPublicToolLinks.map((link) => (

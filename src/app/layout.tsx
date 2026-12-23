@@ -102,6 +102,8 @@ export default function RootLayout({
           </main>
           <Footer />
         </div>
+        {/* the strip that links all public sites; one file for every site, in PeterPonyu.github.io */}
+        <script src="/assets/chain/chain.js" defer />
       </body>
     </html>
   );

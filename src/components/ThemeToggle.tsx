@@ -2,43 +2,35 @@
 'use client';
 
 import { Sun, Moon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
 
-function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
-
-  const storedTheme = localStorage.getItem('theme') as Theme | null;
-  if (storedTheme === 'light' || storedTheme === 'dark') return storedTheme;
-
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
+const CHANGED = 'themechange';
 
 function applyTheme(newTheme: Theme) {
   const root = document.documentElement;
-  if (newTheme === 'dark') {
-    root.classList.add('dark');
-  } else {
-    root.classList.remove('dark');
-  }
+  root.classList.toggle('dark', newTheme === 'dark');
   root.style.colorScheme = newTheme;
   localStorage.setItem('theme', newTheme);
+  window.dispatchEvent(new Event(CHANGED));
 }
 
+function subscribe(onChange: () => void) {
+  window.addEventListener(CHANGED, onChange);
+  return () => window.removeEventListener(CHANGED, onChange);
+}
+
+// The script in layout.tsx sets the theme on <html> before React starts; the button reads it from there.
+const currentTheme = (): Theme => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+// The exported page is drawn in light; React compares its first render with that, then switches to the current theme.
+const exportedTheme = (): Theme => 'light';
+
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const theme = useSyncExternalStore(subscribe, currentTheme, exportedTheme);
 
-  useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
+  const toggleTheme = () => applyTheme(theme === 'light' ? 'dark' : 'light');
 
-  const toggleTheme = () => {
-    setTheme(theme === 'light' ? 'dark' : 'light');
-  };
-
-  // ✅ KEY FIX: Don't render placeholder, render actual button immediately
-  // The script in layout.tsx already set the theme before hydration
   return (
     <button
       onClick={toggleTheme}
