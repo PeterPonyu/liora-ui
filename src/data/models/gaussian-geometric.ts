@@ -1,4 +1,4 @@
-import { Model } from '@/types/models';
+import type { Model } from '../../types/models.ts';
 
 export const gaussianGeometricModels: Model[] = [
   {
@@ -6,11 +6,11 @@ export const gaussianGeometricModels: Model[] = [
     name: 'GMVAE (PGM)',
     displayName: 'Gaussian Mixture VAE - Product of Experts',
     category: 'gaussian-geometric',
-    description: 'VAE with Product of Experts Gaussian mixture prior for clustering in Euclidean space',
+    description: 'VAE with Product of Experts Gaussian mixture prior on the Poincaré ball for hierarchical clustering',
     logic: {
       title: 'Gaussian Mixture Clustering',
       description: 'GMVAE-PGM uses a mixture of Gaussians as the prior to learn discrete clusters while maintaining continuous representations with Product of Experts and full VAE reconstruction',
-      mainIdea: 'Learn interpretable clusters by combining Gaussian mixtures with VAE framework in Euclidean space',
+      mainIdea: 'Learn interpretable clusters by combining Gaussian mixtures with VAE framework on the Poincaré ball',
       keyComponents: [
         {
           name: 'Mixture Encoder',
@@ -50,9 +50,9 @@ export const gaussianGeometricModels: Model[] = [
     frameworks: ['PyTorch'],
     publications: [
       {
-        title: 'Deep Unsupervised Clustering with Gaussian Mixture Variational Autoencoders',
-        year: 2016,
-        authors: 'Dilokthanakul et al.',
+        title: 'Continuous hierarchical representations with Poincaré variational auto-encoders',
+        year: 2019,
+        authors: 'Mathieu et al.',
       },
     ],
     tags: ['vae', 'mixture', 'clustering', 'gaussian', 'generative', 'rna'],
@@ -107,7 +107,7 @@ export const gaussianGeometricModels: Model[] = [
     frameworks: ['PyTorch'],
     publications: [
       {
-        title: 'Hyperbolic Deep Learning',
+        title: 'Continuous hierarchical representations with Poincaré variational auto-encoders',
         year: 2019,
         authors: 'Mathieu et al.',
       },
@@ -168,9 +168,9 @@ export const gaussianGeometricModels: Model[] = [
     frameworks: ['PyTorch'],
     publications: [
       {
-        title: 'Hyperbolic-Wrapped Variational Autoencoders for Hierarchical Representations',
-        year: 2021,
-        authors: 'Gu et al.',
+        title: 'A wrapped normal distribution on hyperbolic space for gradient-based learning',
+        year: 2019,
+        authors: 'Nagano et al.',
       },
     ],
     tags: ['vae', 'hyperbolic', 'wrapped', 'hierarchical', 'generative', 'rna'],
@@ -225,9 +225,9 @@ export const gaussianGeometricModels: Model[] = [
     frameworks: ['PyTorch', 'geoopt'],
     publications: [
       {
-        title: 'Geometric Manifold Learning with Adaptive Curvature for Single-Cell Analysis',
-        year: 2024,
-        authors: 'GM-VAE Authors',
+        title: 'Hyperbolic VAE via latent Gaussian distributions',
+        year: 2023,
+        authors: 'Cho et al.',
       },
     ],
     tags: ['vae', 'learnable-curvature', 'pgm', 'geometric', 'adaptive', 'manifold', 'generative', 'rna'],

@@ -1,10 +1,10 @@
-import { Model, ModelCategory } from '@/types/models';
-import { predictiveModels } from './models/predictive';
-import { generativeModels } from './models/generative';
-import { atacSpecificModels } from './models/atac-specific';
-import { trajectoryModels } from './models/trajectory';
-import { gaussianGeometricModels } from './models/gaussian-geometric';
-import { disentanglementModels } from './models/disentanglement';
+import type { Model, ModelCategory } from '../types/models.ts';
+import { predictiveModels } from './models/predictive.ts';
+import { generativeModels } from './models/generative.ts';
+import { atacSpecificModels } from './models/atac-specific.ts';
+import { trajectoryModels } from './models/trajectory.ts';
+import { gaussianGeometricModels } from './models/gaussian-geometric.ts';
+import { disentanglementModels } from './models/disentanglement.ts';
 
 // Combine all models
 export const modelsData: Model[] = [

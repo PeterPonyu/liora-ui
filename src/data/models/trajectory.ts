@@ -1,4 +1,4 @@
-import { Model } from '@/types/models';
+import type { Model } from '../../types/models.ts';
 
 export const trajectoryModels: Model[] = [
   {
@@ -47,9 +47,9 @@ export const trajectoryModels: Model[] = [
     frameworks: ['PyTorch'],
     publications: [
       {
-        title: 'Deep generative modeling of transcriptional dynamics for RNA velocity analysis in single cells',
+        title: 'scTour: a deep learning architecture for robust inference and accurate prediction of cellular dynamics',
         year: 2023,
-        authors: 'Li et al.',
+        authors: 'Li',
       },
     ],
     tags: ['trajectory', 'pseudo-time', 'development', 'vae', 'generative', 'rna'],

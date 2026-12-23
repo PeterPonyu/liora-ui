@@ -1,4 +1,4 @@
-import { Model } from '@/types/models';
+import type { Model } from '../../types/models.ts';
 
 export const generativeModels: Model[] = [
   {
@@ -272,9 +272,9 @@ export const generativeModels: Model[] = [
     frameworks: ['PyTorch', 'scikit-learn'],
     publications: [
       {
-        title: 'scDAC: Deep Adaptive Clustering for Single-cell RNA-seq',
-        year: 2021,
-        authors: 'Tian et al.',
+        title: 'scDAC: deep adaptive clustering of single-cell transcriptomic data with coupled autoencoder and Dirichlet process mixture model',
+        year: 2024,
+        authors: 'An et al.',
       },
     ],
     tags: ['clustering', 'adaptive', 'autoencoder', 'vae', 'rna'],
@@ -330,7 +330,7 @@ export const generativeModels: Model[] = [
     frameworks: ['PyTorch'],
     publications: [
       {
-        title: 'scDeepCluster: Clustering single-cell RNA-seq data with deep learning and ZINB',
+        title: 'Clustering single-cell RNA-seq data with a model-based deep learning approach',
         year: 2019,
         authors: 'Tian et al.',
       },
@@ -389,7 +389,7 @@ export const generativeModels: Model[] = [
     frameworks: ['PyTorch'],
     publications: [
       {
-        title: 'scDHMap: Single-cell hyperbolic diffusion for visualizing complex hierarchies',
+        title: 'Complex hierarchical structures in single-cell genomics data unveiled by deep hyperbolic manifold learning',
         year: 2023,
         authors: 'Tian et al.',
       },
@@ -447,9 +447,9 @@ export const generativeModels: Model[] = [
     frameworks: ['PyTorch'],
     publications: [
       {
-        title: 'scSMD: Single-cell clustering via mutual information with ResNet',
-        year: 2020,
-        authors: 'Song et al.',
+        title: 'scSMD: a deep learning method for accurate clustering of single cells based on auto-encoder',
+        year: 2025,
+        authors: 'Cui et al.',
       },
     ],
     tags: ['clustering', 'cnn', 'mutual-information', 'vae', 'rna'],

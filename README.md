@@ -1,74 +1,51 @@
-# LAIOR Benchmarking Dashboard
+# LAIOR Benchmarks
 
-An interactive dashboard for exploring single-cell analysis models, datasets, and benchmarking views from the LAIOR project.
+The source of <https://peterponyu.github.io/liora-ui/>, the reference pages for the LAIOR benchmark: the 23 models that LAIOR is
+compared with, 66 of the data sets and the 24 metrics.
 
-## 🎯 What You Can Do Here
+LAIOR is a variational autoencoder for single-cell data with hyperbolic geometry and a neural ODE. Its code is in
+[PeterPonyu/Liora](https://github.com/PeterPonyu/Liora) (`pip install laior`). The results are in the article:
 
-### 📊 **Explore Datasets**
-Browse single-cell RNA-seq and ATAC-seq benchmark datasets with metadata, preprocessing notes, and summary views.
+> Fu Z, Fu J, Zhang K, Ran T and Chen C (2026) LAIOR: a hyperbolic neural ODE variational framework for interpretable single-cell
+> manifold learning and trajectory inference. *Front. Genet.* 17:1838613.
+> [doi:10.3389/fgene.2026.1838613](https://doi.org/10.3389/fgene.2026.1838613)
 
-Learn about benchmark models organized by category:
-- **Predictive Models** (2): scGCC, CLEAR
-- **Generative Models** (10): scVI, scGNN, SCALEX, CellBLAST, scDAC, scDeepCluster, scDHMap, scSMD, scDiffusion, siVAE
-- **scATAC-Specific** (2): PeakVI, PoissonVI
-- **Trajectory** (1): scTour
-- **Geometric Models** (4): GMVAE variants (PGM, Poincaré, Hyperbolic-Wrapped, Learnable-PGM)
-- **Disentanglement Models** (4): β-VAE, InfoVAE, TCVAE, DIPVAE
+## Pages
 
-Each model includes:
-- **Main Idea**: Core concept and approach
-- **Architecture**: Technical details and components
-- **Mathematical Formulation**: Key equations and loss functions
-- **Data Flow**: How data moves through the model
-- **Publications**: Links to original papers
+| Address | What is there |
+|---|---|
+| `/` | A direction field to try out, the benchmark on one page, how to run LAIOR, the article |
+| `/models/`, `/models/<id>/` | The models in a table; parts, loss and reference of each one |
+| `/metrics/`, `/metrics/<id>/` | What each metric looks at: two drawn examples, formula, range, better direction |
+| `/datasets/`, `/datasets/<id>/` | The data sets in a table (also as `laior-datasets.csv`); source and design of each study |
 
-### 📈 **View Benchmarking Results**
-Analyze how models perform across datasets using multiple metrics:
-- **Clustering Metrics**: NMI, ARI, ASW, Calinski-Harabasz Index, Davies-Bouldin Index
-- **Dimensionality Reduction**: Q_local, Q_global, trustworthiness
-- **Intrinsic Latent Space**: Manifold dimensionality, intrinsic dimension
-- **Runtime & Efficiency**: Training time, memory usage
+## Work on it
 
-### 🔍 **Understand Metrics**
-Interactive reference library explaining the evaluation metrics used in the dashboard:
-- Clear definitions and interpretations
-- Range and direction (higher/lower is better)
-- Mathematical formulas
-- Use cases and limitations
+Only Node is needed, version 22.18 or newer; it runs the TypeScript files as they are.
 
-## 🌓 **User Experience**
+```bash
+npm ci            # TypeScript and the types of Node, for npm run lint
+npm run dev       # http://localhost:4173/liora-ui/
+npm run build     # writes out/
+npm run lint      # checks the types
+npm test          # builds, then checks numbers, links, titles, headings and words
+```
 
-- **Dark/Light Theme Toggle**: Switch between themes with persistent storage
-- **Responsive Design**: Works across desktop and mobile layouts
-- **Fast Navigation**: Quick links between related models, datasets, and metrics
-- **Advanced Filtering**: Search and filter by model category, modality, complexity, and more
-- **Consistent Styling**: A focused layout for catalog and result browsing
+`BASE_PATH` changes the folder under which the site is served; the default is `/liora-ui`.
 
-## 🚀 **Live Demo**
+- `src/data/`: the records of the models, metrics and data sets. A new record gets its page and its place in the lists by itself.
+- `src/site/`: the pages. `metric-texts.ts` has the definitions and formulas, `measures.ts` computes the metrics for the drawn examples.
+- `src/client/`, `src/style/site.css`: the scripts and styles of this site.
+- `public/`: `family.css`, `theme.js` and `fonts/` are the same on all sites of <https://peterponyu.github.io/>; change them there, not here.
+  The fonts (Atkinson Hyperlegible, Geist Mono, a few signs of Inter) are under the SIL Open Font License, `public/fonts/OFL.txt`.
+- `test/addresses.txt`: the addresses that have to stay.
 
-Access the dashboard at: **https://PeterPonyu.github.io/liora-ui**
+Corrected on 23 December 2026 after the GEO record: the species of GSE165784 is *Homo sapiens*, not *Mus musculus*.
 
-## 📚 **Key Features**
+The drawings are made from invented cells or from a formula, and say so. Results do not belong on these pages; they are in the article.
 
-- **Model Catalog** - Browse the models included in the dashboard
-- **Cross-Model Comparison** - Compare performance across datasets
-- **Interactive Visualizations** - Heatmaps, charts, and tables
-- **Reference Content** - Review model and metric summaries
+Every push to `main` builds, checks and publishes the site (`.github/workflows/deploy.yml`).
 
-## 🛠 **Technology Stack**
+## Licence
 
-- **Frontend Framework**: Next.js 15+ with React 19
-- **Styling**: Tailwind CSS v4 with custom CSS variables
-- **Visualizations**: Recharts for interactive charts
-- **Icons**: Lucide React
-- **TypeScript**: Full type safety
-- **Deployment**: GitHub Pages with GitHub Actions
-
-## 🔗 **Related Projects**
-
-- **LAIOR**: Main benchmarking framework - https://github.com/PeterPonyu/Liora
-- **UI**: Web pages - https://github.com/PeterPonyu/liora-ui
-
-## 📖 **Learn More**
-
-For implementation details and project context, visit the main LAIOR repository.
+MIT

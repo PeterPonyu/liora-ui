@@ -1,4 +1,4 @@
-import { Model } from '@/types/models';
+import type { Model } from '../../types/models.ts';
 
 export const predictiveModels: Model[] = [
   {
@@ -46,7 +46,7 @@ export const predictiveModels: Model[] = [
     frameworks: ['PyTorch', 'PyTorch Geometric'],
     publications: [
       {
-        title: 'scGCC: Graph Contrastive Learning for Single-cell RNA-seq',
+        title: 'scGCC: graph contrastive clustering with neighborhood augmentations for scRNA-seq data analysis',
         year: 2023,
         authors: 'Tian et al.',
       },
@@ -103,9 +103,9 @@ export const predictiveModels: Model[] = [
     frameworks: ['PyTorch'],
     publications: [
       {
-        title: 'CLEAR: Contrastive Learning for Single-cell RNA-seq',
+        title: 'Self-supervised contrastive learning for integrative single cell RNA-seq data analysis',
         year: 2022,
-        authors: 'Zhang et al.',
+        authors: 'Han et al.',
       },
     ],
     tags: ['contrastive', 'embedding', 'batch-robust', 'encoder-only', 'rna'],

@@ -63,7 +63,7 @@
     {
       "id": 7,
       "title": "Single-cell RNA-sequencing reveals the heterogeneity of microglia in fibrous membrane derived from proliferative diabetic retinopathy and proliferative vitreoretinopathy",
-      "species": "Mus musculus",
+      "species": "Homo sapiens",
       "author": "Yuan S, Liu Q, Hu Z, Mao X",
       "source": "Fibrous membrane_PVR",
       "platform": "HiSeq X Ten",

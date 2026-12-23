@@ -1,4 +1,4 @@
-import { Model } from '@/types/models';
+import type { Model } from '../../types/models.ts';
 
 export const atacSpecificModels: Model[] = [
   {
@@ -103,9 +103,9 @@ export const atacSpecificModels: Model[] = [
     frameworks: ['PyTorch', 'JAX'],
     publications: [
       {
-        title: 'Joint probabilistic modeling of single-cell multi-omic data with totalVI',
-        year: 2021,
-        authors: 'Gayoso et al.',
+        title: 'Modeling fragment counts improves single-cell ATAC-seq analysis',
+        year: 2024,
+        authors: 'Martens et al.',
       },
     ],
     tags: ['vae', 'atac-seq', 'poisson', 'fragment-counts', 'generative'],

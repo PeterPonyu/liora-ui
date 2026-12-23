@@ -1,4 +1,4 @@
-import { Metric } from '@/types/models';
+import type { Metric } from '../types/models.ts';
 
 export const metricsData: Metric[] = [
   // ==================== CLUSTERING METRICS (6) ====================
