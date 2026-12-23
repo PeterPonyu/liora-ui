@@ -1,0 +1,57 @@
+1:"$Sreact.fragment"
+3:I[2971,["/liora-ui/earlier/_next/static/chunks/e65c74dcff69a54a.js"],"Header"]
+4:I[39756,["/liora-ui/earlier/_next/static/chunks/ff1a16fafef87110.js","/liora-ui/earlier/_next/static/chunks/247eb132b7f7b574.js"],"default"]
+5:I[37457,["/liora-ui/earlier/_next/static/chunks/ff1a16fafef87110.js","/liora-ui/earlier/_next/static/chunks/247eb132b7f7b574.js"],"default"]
+c:I[68027,[],"default"]
+:HL["/liora-ui/earlier/_next/static/chunks/bb13328c9ada6d12.css","style"]
+:HL["/liora-ui/earlier/_next/static/chunks/f0bf37443175369b.css","style"]
+2:T5ff,
+              (function() {
+                try {
+                  // Theme initialization
+                  const storedTheme = localStorage.getItem('theme');
+                  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                  const theme = storedTheme || (prefersDark ? 'dark' : 'light');
+                  
+                  if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  }
+                  document.documentElement.style.colorScheme = theme;
+
+                  const storedFontSize = localStorage.getItem('fontSize');
+                  const fontSize = storedFontSize || 'medium';
+                  const multipliers = { small: 0.875, medium: 1, large: 1.125 };
+                  document.documentElement.style.fontSize = (multipliers[fontSize] * 16) + 'px';
+                  
+                  // SPA routing fix for GitHub Pages
+                  // Handle redirects from 404.html
+                  (function(l) {
+                    if (l.search[1] === '/') {
+                      var decoded = l.search.slice(1).split('&').map(function(s) { 
+                        return s.replace(/~and~/g, '&')
+                      }).join('?');
+                      window.history.replaceState(null, null,
+                        l.pathname.slice(0, -1) + decoded + l.hash
+                      );
+                    }
+                  }(window.location));
+                } catch (e) {}
+              })();
+            0:{"P":null,"b":"6c6Yq0guKC51YZ8C_QQmf","c":["","datasets","rna-25",""],"q":"","i":false,"f":[[["",{"children":["datasets",{"children":[["id","rna-25","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/liora-ui/earlier/_next/static/chunks/bb13328c9ada6d12.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/liora-ui/earlier/_next/static/chunks/e65c74dcff69a54a.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],["$","body",null,{"className":"antialiased transition-colors duration-200 font-sans","children":[["$","div",null,{"className":"flex flex-col min-h-screen transition-colors duration-200","style":{"backgroundColor":"rgb(var(--background))","color":"rgb(var(--foreground))"},"children":[["$","$L3",null,{}],["$","main",null,{"className":"flex-1 w-full py-6","children":["  ",["$","div",null,{"className":"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],"$L6"]}],"$L7"]}]]}]]}],{"children":["$L8",{"children":["$L9",{"children":["$La",{},null,false,false]},null,false,false]},null,false,false]},null,false,false],"$Lb",false]],"m":"$undefined","G":["$c",[]],"S":true}
+d:I[13642,["/liora-ui/earlier/_next/static/chunks/e65c74dcff69a54a.js"],"Footer"]
+f:I[97367,["/liora-ui/earlier/_next/static/chunks/ff1a16fafef87110.js","/liora-ui/earlier/_next/static/chunks/247eb132b7f7b574.js"],"OutletBoundary"]
+10:"$Sreact.suspense"
+12:I[97367,["/liora-ui/earlier/_next/static/chunks/ff1a16fafef87110.js","/liora-ui/earlier/_next/static/chunks/247eb132b7f7b574.js"],"ViewportBoundary"]
+14:I[97367,["/liora-ui/earlier/_next/static/chunks/ff1a16fafef87110.js","/liora-ui/earlier/_next/static/chunks/247eb132b7f7b574.js"],"MetadataBoundary"]
+6:["$","$Ld",null,{}]
+7:["$","script",null,{"src":"/assets/chain/chain.js","defer":true}]
+8:["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+9:["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+a:["$","$1","c",{"children":["$Le",[["$","link","0",{"rel":"stylesheet","href":"/liora-ui/earlier/_next/static/chunks/f0bf37443175369b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/liora-ui/earlier/_next/static/chunks/5c2c032412ad96d0.js","async":true,"nonce":"$undefined"}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}]
+b:["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$@13"}],["$","div",null,{"hidden":true,"children":["$","$L14",null,{"children":["$","$10",null,{"name":"Next.Metadata","children":"$@15"}]}]}],null]}]
+16:I[91687,["/liora-ui/earlier/_next/static/chunks/e65c74dcff69a54a.js","/liora-ui/earlier/_next/static/chunks/5c2c032412ad96d0.js"],"DatasetDetailView"]
+e:["$","$L16",null,{"id":"rna-25"}]
+13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+17:I[27201,["/liora-ui/earlier/_next/static/chunks/ff1a16fafef87110.js","/liora-ui/earlier/_next/static/chunks/247eb132b7f7b574.js"],"IconMark"]
+15:[["$","title","0",{"children":"rna-25 | LAIOR Benchmarks"}],["$","meta","1",{"name":"description","content":"Dataset detail page within the LAIOR Benchmarks public microsite."}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"canonical","href":"https://peterponyu.github.io/liora-ui/datasets/rna-25/"}],["$","meta","4",{"property":"og:title","content":"rna-25 | LAIOR Benchmarks"}],["$","meta","5",{"property":"og:description","content":"Dataset detail page within the LAIOR Benchmarks public microsite."}],["$","meta","6",{"property":"og:url","content":"https://peterponyu.github.io/liora-ui/datasets/rna-25/"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"LAIOR Benchmarks"}],["$","meta","9",{"name":"twitter:description","content":"Reference site for LAIOR benchmark results, model comparisons, and dataset coverage."}],["$","link","10",{"rel":"icon","href":"/liora-ui/earlier/favicon.svg","type":"image/svg+xml"}],["$","$L17","11",{}]]
+11:null

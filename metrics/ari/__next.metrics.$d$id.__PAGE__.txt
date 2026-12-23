@@ -1,0 +1,7 @@
+1:"$Sreact.fragment"
+2:I[26415,["/liora-ui/earlier/_next/static/chunks/e65c74dcff69a54a.js","/liora-ui/earlier/_next/static/chunks/c4b134de52194929.js"],"MetricDetailView"]
+3:I[97367,["/liora-ui/earlier/_next/static/chunks/ff1a16fafef87110.js","/liora-ui/earlier/_next/static/chunks/247eb132b7f7b574.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+:HL["/liora-ui/earlier/_next/static/chunks/b8c2668f64374fe3.css","style"]
+0:{"buildId":"6c6Yq0guKC51YZ8C_QQmf","rsc":["$","$1","c",{"children":[["$","$L2",null,{"metric":{"id":"ari","name":"Adjusted Rand Index","shortName":"ARI","category":"clustering","description":"Similarity between predicted and true clusters adjusted for chance","formula":"ARI = (RI - E[RI]) / (max(RI) - E[RI])","range":{"min":-1,"max":1},"betterDirection":"higher","interpretation":"Range [-1, 1]. 1 = identical clusters, 0 = random clusters, -1 = opposite clusters. More robust to label permutations than NMI."}}],[["$","link","0",{"rel":"stylesheet","href":"/liora-ui/earlier/_next/static/chunks/b8c2668f64374fe3.css","precedence":"next"}],["$","script","script-0",{"src":"/liora-ui/earlier/_next/static/chunks/c4b134de52194929.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

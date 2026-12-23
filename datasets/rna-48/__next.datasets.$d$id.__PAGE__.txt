@@ -1,0 +1,7 @@
+1:"$Sreact.fragment"
+2:I[91687,["/liora-ui/earlier/_next/static/chunks/e65c74dcff69a54a.js","/liora-ui/earlier/_next/static/chunks/5c2c032412ad96d0.js"],"DatasetDetailView"]
+3:I[97367,["/liora-ui/earlier/_next/static/chunks/ff1a16fafef87110.js","/liora-ui/earlier/_next/static/chunks/247eb132b7f7b574.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+:HL["/liora-ui/earlier/_next/static/chunks/f0bf37443175369b.css","style"]
+0:{"buildId":"6c6Yq0guKC51YZ8C_QQmf","rsc":["$","$1","c",{"children":[["$","$L2",null,{"id":"rna-48"}],[["$","link","0",{"rel":"stylesheet","href":"/liora-ui/earlier/_next/static/chunks/f0bf37443175369b.css","precedence":"next"}],["$","script","script-0",{"src":"/liora-ui/earlier/_next/static/chunks/5c2c032412ad96d0.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null
