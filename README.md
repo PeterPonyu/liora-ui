@@ -14,9 +14,9 @@ LAIOR is a variational autoencoder for single-cell data with hyperbolic geometry
 
 | Address | What is there |
 |---|---|
-| `/` | A direction field to try out, the benchmark on one page, how to run LAIOR, the article |
+| `/` | Benchmark overview, method, installation, article |
 | `/models/`, `/models/<id>/` | The models in a table; parts, loss and reference of each one |
-| `/metrics/`, `/metrics/<id>/` | What each metric looks at: two drawn examples, formula, range, better direction |
+| `/metrics/`, `/metrics/<id>/` | Definition, formula, range, better direction and two examples of each metric |
 | `/datasets/`, `/datasets/<id>/` | The data sets in a table (also as `laior-datasets.csv`); source and design of each study |
 
 ## Work on it
@@ -40,9 +40,7 @@ npm test          # builds, then checks numbers, links, titles, headings and wor
   The fonts (Atkinson Hyperlegible, Geist Mono, a few signs of Inter) are under the SIL Open Font License, `public/fonts/OFL.txt`.
 - `test/addresses.txt`: the addresses that have to stay.
 
-Corrected on 23 December 2026 after the GEO record: the species of GSE165784 is *Homo sapiens*, not *Mus musculus*.
-
-The drawings are made from invented cells or from a formula, and say so. Results do not belong on these pages; they are in the article.
+The examples use simulated cells. Results are in the article.
 
 Every push to `main` builds, checks and publishes the site (`.github/workflows/deploy.yml`).
 

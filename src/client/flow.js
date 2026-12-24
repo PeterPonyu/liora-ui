@@ -95,7 +95,7 @@
   const ends = () => cells.reduce((n, c) => { n[c.path.at(-1) > 0 ? 0 : 1]++; return n; }, [0, 0]);
   function tell() {
     const both = ends(), word = (n) => `${n} ${n === 1 ? 'cell' : 'cells'}`;
-    said.textContent = cells.length ? `${word(cells.length)}: ${both[0]} on the upper branch, ${both[1]} on the lower.` : 'The plane is empty.';
+    said.textContent = cells.length ? `${word(cells.length)}: ${both[0]} on the upper branch, ${both[1]} on the lower.` : 'No cells.';
     const before = counts[0].textContent + counts[1].textContent; counts.forEach((e, i) => { e.textContent = cells.length ? word(both[i]) : ''; });
     if (before !== counts[0].textContent + counts[1].textContent) { labels(); draw(performance.now()); }
   }

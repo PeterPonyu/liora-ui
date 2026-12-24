@@ -11,23 +11,23 @@ const row = (d: Study): Raw => html`<tr data-type="${d.assay}" data-species="${d
 
 export const studyList = (): string => page({
   path: '/datasets/',
-  title: 'The 66 data sets',
+  title: '66 public data sets',
   picture: 'datasets',
-  description: 'The 66 public single-cell data sets of the LAIOR comparison, 48 RNA and 18 ATAC, with species, sample source, platform and accession number.',
+  description: 'The 66 public single-cell data sets of the LAIOR benchmark, 48 RNA and 18 ATAC, with species, sample source, platform and accession number.',
   scripts: ['table'],
   plate: true,
   body: html`<div class="f-wrap" data-kind="data" id="table">
 <div class="f-head-block f-two l-data-head"><div><h1>66 public data sets</h1>
-<p class="f-lead">${number('rna')} measure RNA, ${number('atac')} open chromatin. Every record gives the source of the cells and the design of the study as the authors deposited them.</p></div>
-<well-plate site="laior" note="Each well is one public study and keeps its place on all of these sites. The filled ones are used here; S-SUBS8 is the 66th, but no GEO series. Pick a well to read the study."></well-plate></div>
+<p class="f-lead">${number('rna')} RNA and ${number('atac')} ATAC data sets, with species, sample source, platform and study design.</p></div>
+<well-plate site="laior" note="Filled marks: studies of this benchmark. Select a mark for details and links."></well-plate></div>
 <div class="f-filter" hidden>${search('Accession, title, tissue, author')}${assays(number('rna'), number('atac'), studies.length)}
 <select class="f-select" data-filter="species" aria-label="Species"><option value="">All species</option>${organisms.map((o) => html`<option>${o}</option>`)}</select>
 <select class="f-select" data-filter="subject" aria-label="Subject"><option value="">All subjects</option>${subjectIds.map((s) => html`<option value="${s}">${subjects[s].label}</option>`)}</select></div>
 <div class="l-bar"><p class="l-count" data-count="data sets" aria-live="polite"></p><a class="f-link" href="${url('/laior-datasets.csv')}" download>Download the table as CSV</a></div>
 <div class="f-tablebox" tabindex="0" role="region" aria-label="Table of the data sets"><table class="f-table is-stack l-studies"><thead><tr><th scope="col">${sort('Accession')}</th><th scope="col">${sort('Title')}</th><th scope="col">${sort('Species')}</th><th scope="col">${sort('Assay')}</th><th scope="col">${sort('Sample source')}</th><th scope="col">${sort('Platform')}</th></tr></thead>
 <tbody>${studies.map(row)}</tbody></table></div>
-<p class="l-count" data-nothing hidden>No data set fits. Try fewer words.</p>
-<p class="l-under f-section">The sample source is one sample of the study, in the words of its record. The article reports on 118 data sets; these 66 are among them.</p>
+<p class="l-count" data-nothing hidden>No match.</p>
+<p class="l-under f-section">Sample source and study design as given in the public records.</p>
 </div>`,
 });
 
@@ -46,10 +46,10 @@ export const studyPage = (d: Study): string => {
 <div class="f-head-block"><h1>${d.accession}</h1><p class="f-lead l-title">${d.title}</p>
 <p><a class="f-btn" href="${d.record}">Open ${d.accession} in ${d.recordName}</a></p></div>
 <dl class="f-facts"><div><dt>Assay</dt><dd>${assayTag(d.assay)}</dd></div><div><dt>Species</dt><dd>${d.organism}</dd></div><div><dt>Sample source</dt><dd>${d.source}</dd></div><div><dt>Platform</dt><dd>${d.platform}</dd></div></dl>
-<div class="f-section f-two is-even"><div class="f-text"><h2>Design of the study</h2><p>${d.description}</p><p class="f-small f-soft">Text from the ${d.recordName} record. Submitted by ${d.author.replace(/\.$/, '')}.</p></div>
+<div class="f-section f-two is-even"><div class="f-text"><h2>Study design</h2><p>${d.description}</p><p class="f-small f-soft">From the ${d.recordName} record, submitted by ${d.author.replace(/\.$/, '')}.</p></div>
 <div><h2>Related data sets</h2><ul class="l-near">${close.map((x) => html`<li><a href="${studyUrl(x)}">${x.accession}</a> ${assayTag(x.assay)}<span>${x.title}</span></li>`)}</ul>
 <p class="l-under"><a class="f-link" href="${url(`/datasets/?subject=${d.subject}`)}">${subjects[d.subject].label}: all ${near.length + 1} in the table</a></p></div></div>
-<p class="l-takers"><b>${takers.length} models beside LAIOR take ${assayName[d.assay]} data:</b> ${takers.map((m, i) => html`${i ? ', ' : ''}<a class="f-link" data-kind="methods" href="${modelUrl(m)}">${m.name}</a>`)}.</p>
+<p class="l-takers"><b>Compared models for ${assayName[d.assay]} data:</b> ${takers.map((m, i) => html`${i ? ', ' : ''}<a class="f-link" data-kind="methods" href="${modelUrl(m)}">${m.name}</a>`)}.</p>
 ${around(studies, d, studyUrl, (x) => x.accession, 'Data sets')}
 </div>`,
   });

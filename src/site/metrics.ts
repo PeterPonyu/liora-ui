@@ -22,10 +22,10 @@ const pair = (id: string): Raw => { const e = examples(id); return html`${e.map(
 /* ---- the list */
 
 const about: Record<string, string> = {
-  clustering: 'Cells are grouped by K-means in the latent space of a model. NMI and ARI compare these clusters with reference groups; in the article these are K-means clusters of the expression matrix, not cell types. ASW, DAV and CAL look at the clusters themselves, COR at the latent numbers.',
-  embedding: 'A latent space has ten numbers per cell, a picture has two. These metrics ask how much of the latent space is still true in its UMAP or t-SNE view.',
-  intrinsic: 'These metrics need no labels. They look at how the variance of the cells is spread over the directions of the latent space, from the longest to the shortest.',
-  runtime: 'Seconds by the clock.',
+  clustering: 'Cells are clustered by K-means in the latent space. NMI and ARI compare the clusters with reference groups (in the article, K-means clusters of the expression matrix). ASW, DAV and CAL score the clusters, COR the latent dimensions.',
+  embedding: 'Agreement between the ten-dimensional latent space and its UMAP or t-SNE view.',
+  intrinsic: 'Label-free metrics of how the variance is distributed over the principal directions of the latent space.',
+  runtime: 'Wall-clock time in seconds.',
 };
 const rowOf = (m: Metric, twin?: Metric): Raw => {
   const t = texts[m.id]!, title = twin ? short[m.id]! : sentence(m.name);
@@ -38,13 +38,13 @@ const rowOf = (m: Metric, twin?: Metric): Raw => {
 
 export const metricList = (): string => page({
   path: '/metrics/',
-  title: 'The 24 metrics',
+  title: '24 evaluation metrics',
   picture: 'metrics',
-  description: 'What each of the 24 metrics looks at: a drawing of a low and a high value, the formula, the range and the better direction.',
+  description: 'Formula, range and better direction of the 24 metrics, with an example of a low and a high value for each.',
   scripts: ['pick'],
   body: html`<div class="f-wrap" data-kind="metrics">
-<div class="f-head-block"><h1>What the 24 metrics look at</h1>
-<p class="f-lead">Two drawings for each metric: an example with a low value and one with a high value. The formula, the range and the better direction stand beside them.</p></div>
+<div class="f-head-block"><h1>24 evaluation metrics</h1>
+<p class="f-lead">Formula, range and better direction of each metric, with an example of a low and a high value.</p></div>
 <div class="f-seg l-pick" role="group" aria-label="Show" hidden><button type="button" aria-pressed="true" data-pick="">All 24</button>${metricGroups.map((g) => html`<button type="button" aria-pressed="false" data-pick="${g.id}">${g.label} ${metrics.filter((m) => m.category === g.id).length}</button>`)}</div>
 ${metricGroups.map((g) => {
   const own = metrics.filter((m) => m.category === g.id), rows = g.id === 'embedding' ? own.filter((m) => view(m.id) === 'UMAP').map((m) => rowOf(m, own.find((t) => t.id === m.id.replace('umap', 'tsne')))) : own.map((m) => rowOf(m));
@@ -52,7 +52,7 @@ ${metricGroups.map((g) => {
 <div class="l-heads" aria-hidden="true"><span>Low value</span><span>High value</span><span>Metric</span><span>${g.id === 'runtime' ? 'Measured as' : 'Formula'}</span><span>Range</span></div>
 <ul class="l-metrics">${rows}</ul></section>`;
 })}
-<p class="l-under f-section">The drawings are made from invented cells, not from data. Each pair shows the same metric, computed by the formula beside it.</p>
+<p class="l-under f-section">The examples use simulated cells.</p>
 </div>`,
 });
 
@@ -69,16 +69,16 @@ export const metricPage = (m: Metric): string => {
     path: `/metrics/${m.id}/`,
     title: m.category === 'clustering' ? `${title}, ${m.shortName}` : title,
     picture: 'metrics',
-    description: `${t.look} ${m.unit === 'seconds' ? 'In seconds' : `From ${end(m.range!.min)} to ${end(m.range!.max)}`}, ${wayWords(m)}. Formula and two drawn examples.`.replace('−', '-'),
+    description: `${t.look} ${m.unit === 'seconds' ? 'In seconds' : `From ${end(m.range!.min)} to ${end(m.range!.max)}`}, ${wayWords(m)}. Formula and two examples.`.replace('−', '-'),
     body: html`<div class="f-wrap" data-kind="metrics">
 <div class="f-head-block"><h1>${title}${m.category === 'clustering' ? html` <span class="l-short">${m.shortName}</span>` : ''}</h1><p class="f-lead">${t.look}</p></div>
 <figure class="f-stage"><div class="l-panels">${panel(0, t.low, 'Low')}${panel(1, t.high, 'High')}</div>
 <div class="l-scale">${scale(m, e.map((x) => x.value))}<p>${way(m)}${wayWords(m)}</p></div>
-<figcaption>Drawing from invented cells, not data.${e[0].value === null ? '' : ' The two values are computed from the drawn examples with the formula below' + (m.range!.max === null ? '.' : ' and marked on the line.')}</figcaption></figure>
+<figcaption>Example with simulated cells.${e[0].value === null ? '' : ' Values are computed with the formula below.'}</figcaption></figure>
 <div class="f-section f-two is-even">
-<div class="f-text"><h2>${t.formula ? 'Formula' : 'How it is measured'}</h2>${t.formula ? html`<div class="l-big">${t.formula}</div>` : ''}<p>${fine(t.how)}</p>
+<div class="f-text"><h2>${t.formula ? 'Formula' : 'Measurement'}</h2>${t.formula ? html`<div class="l-big">${t.formula}</div>` : ''}<p>${fine(t.how)}</p>
 ${t.signs.length ? html`<dl class="l-signs">${t.signs.map(([s, x]) => html`<div><dt>${s}</dt><dd>${fine(x)}</dd></div>`)}</dl>` : ''}</div>
-<div><h2>How to read it</h2><p class="f-text l-read">${t.read}</p>
+<div><h2>Interpretation</h2><p class="f-text l-read">${t.read}</p>
 <dl class="f-facts"><div><dt>Group</dt><dd><a href="${url(`/metrics/?category=${g.id}`)}">${g.label}</a></dd></div><div><dt>Range</dt><dd>${end(m.range!.min)} to ${end(m.range!.max)}</dd></div><div><dt>Better</dt><dd>${m.betterDirection === 'higher' ? 'Higher' : 'Lower'}</dd></div>${m.unit === 'seconds' ? html`<div><dt>Unit</dt><dd>Seconds</dd></div>` : ''}${twin ? html`<div><dt>The same for ${v === 'UMAP' ? 't-SNE' : 'UMAP'}</dt><dd><a href="${metricUrl(twin)}">${sentence(twin.name)}</a></dd></div>` : ''}</dl></div></div>
 ${around(metrics, m, metricUrl, (x) => sentence(x.name), 'Metrics')}
 </div>`,

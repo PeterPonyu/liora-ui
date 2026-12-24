@@ -37,7 +37,7 @@ export interface Page {
   hidden?: boolean;
 }
 
-const words = { site: 'A plane with a direction field and the paths of cells, which split into two branches', models: 'Table of the 23 models beside LAIOR', metrics: 'The 24 metrics in four groups', datasets: 'The 66 data sets, one sign each' };
+const words = { site: 'A plane with a direction field and the paths of cells, which split into two branches', models: 'Table of the 23 compared models', metrics: 'The 24 metrics in four groups', datasets: 'The 66 data sets, one mark each' };
 
 export const page = ({ path, title, description, picture = 'site', body, scripts = [], plate, hidden }: Page): string => {
   const full = path === '/' ? title : `${title} | ${name}`;

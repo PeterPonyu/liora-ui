@@ -45,12 +45,12 @@ export const organisms = [...new Set(studies.map((d) => d.organism))];
 /* ---- models */
 
 export const modelGroups: { id: ModelCategory; label: string; about: string }[] = [
-  { id: 'predictive', label: 'Encoder only', about: 'contrastive learning, the counts are not rebuilt' },
-  { id: 'generative', label: 'Autoencoders', about: 'an encoder, and a decoder that rebuilds the counts' },
-  { id: 'gaussian-geometric', label: 'Gaussian mixtures', about: 'a mixture prior in flat or curved space' },
-  { id: 'disentanglement', label: 'Independent factors', about: 'the loss pushes the latent numbers apart' },
-  { id: 'trajectory', label: 'Trajectory', about: 'cells are put in an order of time' },
-  { id: 'atac-specific', label: 'ATAC only', about: 'made for peaks and fragments' },
+  { id: 'predictive', label: 'Encoder only', about: 'contrastive learning without reconstruction' },
+  { id: 'generative', label: 'Autoencoders', about: 'an encoder and a decoder that reconstructs the counts' },
+  { id: 'gaussian-geometric', label: 'Gaussian mixtures', about: 'a mixture prior in Euclidean or hyperbolic space' },
+  { id: 'disentanglement', label: 'Independent factors', about: 'the loss favours independent latent dimensions' },
+  { id: 'trajectory', label: 'Trajectory', about: 'cells are ordered along pseudotime' },
+  { id: 'atac-specific', label: 'ATAC only', about: 'models for peak or fragment counts' },
 ];
 export const groupOf = (m: Model) => modelGroups.find((g) => g.id === m.category)!;
 
@@ -69,14 +69,14 @@ export const spaceOf = (m: Model): { name: string; curved: boolean } => ({
 
 /** What a model uses, read from the tags and parts of its record. */
 export const traits: { id: string; label: string; about: string; has: (m: Model) => boolean }[] = [
-  { id: 'decoder', label: 'Decoder', about: 'rebuilds the input from the latent numbers', has: (m) => m.architecture.outputType === 'reconstruction' },
-  { id: 'graph', label: 'Graph', about: 'works on a graph of similar cells', has: (m) => m.tags.includes('graph') },
-  { id: 'contrast', label: 'Contrast', about: 'compares two altered copies of a cell', has: (m) => m.tags.includes('contrastive') },
-  { id: 'clusters', label: 'Clusters', about: 'groups the cells while it trains', has: (m) => m.tags.includes('clustering') },
-  { id: 'batches', label: 'Batches', about: 'has a part for batch effects', has: (m) => m.tags.some((t) => t.startsWith('batch')) || m.logic.keyComponents.some((k) => /^batch/i.test(k.name)) },
+  { id: 'decoder', label: 'Decoder', about: 'reconstructs the input from the latent space', has: (m) => m.architecture.outputType === 'reconstruction' },
+  { id: 'graph', label: 'Graph', about: 'uses a cell graph', has: (m) => m.tags.includes('graph') },
+  { id: 'contrast', label: 'Contrast', about: 'contrastive learning between augmented views', has: (m) => m.tags.includes('contrastive') },
+  { id: 'clusters', label: 'Clusters', about: 'clusters the cells during training', has: (m) => m.tags.includes('clustering') },
+  { id: 'batches', label: 'Batches', about: 'models batch effects', has: (m) => m.tags.some((t) => t.startsWith('batch')) || m.logic.keyComponents.some((k) => /^batch/i.test(k.name)) },
   { id: 'curved', label: 'Curved', about: 'uses hyperbolic distances', has: (m) => spaceOf(m).curved },
   // scTour learns a neural ODE; its own article and the LAIOR article (section 2.6.4) say so, the tags only say "trajectory"
-  { id: 'ode', label: 'ODE', about: 'learns a direction field', has: (m) => m.id === 'sctour' },
+  { id: 'ode', label: 'ODE', about: 'neural differential equation', has: (m) => m.id === 'sctour' },
 ];
 
 /** The wrapper of a model in the LAIOR repository, for the records marked usesInLAIOR. */

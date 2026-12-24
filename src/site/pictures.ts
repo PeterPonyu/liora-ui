@@ -19,8 +19,8 @@ const frame = (kind: string, title: string, art: Raw, more: Raw | string = ''): 
 <body class="f-page"><div class="og${kind === 'site' ? ' is-flow' : ''}" data-kind="${kind === 'site' ? 'methods' : kind}"><h1>${title}</h1>${art}<p class="from"><img src="${url('/favicon.svg')}" alt="">LAIOR Benchmarks</p></div>${more}</body></html>`.text;
 
 export const pictures = (): [string, string][] => [
-  ['/og/site.html', frame('site', 'Put down a cell and watch where it goes', stage, script('flow'))],
-  ['/og/models.html', frame('methods', 'The 23 models beside LAIOR', html`<table>${traits.map((t) => html`<tr><th>${t.label}</th>${models.map((m) => html`<td><i class="f-well${t.has(m) ? '' : ' l-none'}"></i></td>`)}</tr>`)}</table>`)],
-  ['/og/metrics.html', frame('metrics', 'What the 24 metrics look at', html`<div class="pairs">${['nmi', 'asw', 'cal', 'umap_q_local', 'umap_distance_correlation', 'participation_ratio', 'cor', 'ari'].map((id) => raw(drawing(examples(id)[1].art, true)))}</div>`)],
+  ['/og/site.html', frame('site', 'Models, data sets and metrics', stage, script('flow'))],
+  ['/og/models.html', frame('methods', '23 compared models', html`<table>${traits.map((t) => html`<tr><th>${t.label}</th>${models.map((m) => html`<td><i class="f-well${t.has(m) ? '' : ' l-none'}"></i></td>`)}</tr>`)}</table>`)],
+  ['/og/metrics.html', frame('metrics', '24 evaluation metrics', html`<div class="pairs">${['nmi', 'asw', 'cal', 'umap_q_local', 'umap_distance_correlation', 'participation_ratio', 'cor', 'ari'].map((id) => raw(drawing(examples(id)[1].art, true)))}</div>`)],
   ['/og/datasets.html', frame('data', '66 public data sets', html`<div class="wells">${studies.map((d) => well(d.assay))}</div>`)],
 ];
