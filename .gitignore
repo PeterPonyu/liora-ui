@@ -1,0 +1,9 @@
+/node_modules
+/out/
+/.next/
+
+.DS_Store
+*.pem
+*.log
+*.tsbuildinfo
+.env*

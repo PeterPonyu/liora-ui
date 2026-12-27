@@ -1,0 +1,20 @@
+{
+  "name": "liora-ui",
+  "version": "1.0.0",
+  "description": "The site of the LAIOR benchmark: 23 models, 66 data sets and 24 metrics",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --watch serve.ts",
+    "build": "node build.ts",
+    "lint": "tsc",
+    "test": "node build.ts && node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "^5"
+  }
+}
